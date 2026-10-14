@@ -379,7 +379,7 @@ const EXT_PROJECTS = [
     title: 'Zerodistance Landing Page',
     href: 'https://zerodistance.io/',
     img: '/images/projects/zerodistance.jpg',
-    status: { label: 'In Progress', kind: 'in-progress' },
+    status: { label: 'Shipped', kind: 'shipped' },
     desc: 'SaaS CX landing page built with Vite, AI-assisted design and development, optimized for SEO/AEO and performance.',
     tags: [
       { label: 'Design', kind: 'design' },
@@ -396,7 +396,7 @@ const EXT_PROJECTS = [
     tags: [
       { label: 'Design', kind: 'design' },
       { label: 'Development', kind: 'engineering' },
-      { label: 'Academic Research', kind: 'research' },
+      { label: 'Cascade CMS', kind: 'research' },
     ],
   },
 ];
