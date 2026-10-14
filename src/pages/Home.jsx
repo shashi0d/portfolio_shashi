@@ -377,7 +377,7 @@ const EXT_PROJECTS = [
   },
   {
     title: 'Zerodistance Landing Page',
-    href: 'https://demos.zerodistance.io:9000/',
+    href: 'https://zerodistance.io/',
     img: '/images/projects/zerodistance.jpg',
     status: { label: 'In Progress', kind: 'in-progress' },
     desc: 'SaaS CX landing page built with Vite, AI-assisted design and development, optimized for SEO/AEO and performance.',
@@ -388,15 +388,15 @@ const EXT_PROJECTS = [
     ],
   },
   {
-    title: 'CreditPulse',
-    href: 'https://github.com/shashi0d/credit-pulse-agent',
-    img: '/images/projects/credit-pulse.svg',
-    status: { label: 'Experiment', kind: 'experiment' },
-    desc: "A financial-health assistant where local Ollama agents research, analyse, and compose the UI live — every chart backed by real SEC EDGAR/Finnhub data, rendered via Google's A2UI.",
+    title: 'SETH Lab',
+    href: 'https://sethlab.lab.indianapolis.iu.edu/',
+    img: '/images/projects/sethlab.png',
+    status: { label: 'Shipped', kind: 'shipped' },
+    desc: "Website for IU's SETH Lab, an HCI research group building VR and social-learning technologies to measure and strengthen empathy. Designed and developed the site, with team profiles and publication highlights.",
     tags: [
-      { label: 'Agentic UI', kind: 'research' },
-      { label: 'AI/ML', kind: 'special' },
-      { label: 'Open Source', kind: 'engineering' },
+      { label: 'Design', kind: 'design' },
+      { label: 'Development', kind: 'engineering' },
+      { label: 'Academic Research', kind: 'research' },
     ],
   },
 ];
@@ -425,9 +425,9 @@ function WorkExternal() {
   return (
     <section className="ext-section" id="projects">
       <Reveal className="work-label-wrap">
-        <h2 className="section-title" style={{ marginTop: '12px' }}>Projects</h2>
+        <h2 className="section-title" style={{ marginTop: '12px' }}>Live Deployments</h2>
         <p style={{ fontSize: '15px', color: 'var(--ink-3)', marginTop: '12px', maxWidth: '56ch', lineHeight: 1.6 }}>
-          A few things I've shipped, or am currently building.
+          Websites I've designed, built, and shipped to production.
         </p>
       </Reveal>
       <div className="ext-grid">
