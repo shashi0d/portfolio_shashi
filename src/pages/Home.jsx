@@ -437,6 +437,150 @@ function WorkExternal() {
   );
 }
 
+/* ---------- Hackathons ---------- */
+const HACKATHONS = [
+  {
+    title: 'Chimera Lab',
+    kicker: 'Agentic chimera-creation app',
+    event: 'Meta AI Hackathon',
+    date: 'Oct 2026',
+    img: '/images/hackathons/chimera-lab.jpg',
+    desc: 'Fuses two animals into one creature with Muse Image, and Muse Spark writes its lore.',
+    stack: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Modal', 'Meta Muse API'],
+    links: {
+      video: { type: 'youtube', id: 'ftIuxU0PQM4' },
+      code: 'https://github.com/shashi0d/chimera-lab',
+      submission: 'https://cerebralvalley.ai/e/meta-ai-developer-hackathon/hackathon/gallery?q=chimer&project=3792',
+    },
+  },
+  {
+    title: 'Moon Analog Finder',
+    kicker: 'Lunar test-site search tool',
+    event: 'NASA Space Apps',
+    date: '2026',
+    img: '/images/hackathons/moon-analog-finder.jpg',
+    desc: 'Finds Earth test sites for any lunar south-pole spot, scored terrain factor by factor.',
+    stack: ['Python', 'NumPy / SciPy', 'rasterio', 'FastAPI', 'Leaflet', 'three.js', 'Modal'],
+    links: {
+      // Modal app currently returns 404; uncomment once it's redeployed.
+      // demo: 'https://shashidharprakash33--moon-analog-finder-web.modal.run/#spot%3D0%2C120000%26test%3Dmobility',
+      video: { type: 'youtube', id: 'Dy3LRdWLMf4' },
+      code: 'https://github.com/shashi0d/moon-analog-finder',
+    },
+  },
+  {
+    title: 'Rec',
+    kicker: 'Collaborative concert-memory app',
+    event: 'SVSD Hackathon',
+    date: '2026',
+    img: '/images/hackathons/rec.jpg',
+    desc: 'A shared photo wall for every concert, built together with the friends who were at the show.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Vercel'],
+    links: {
+      video: { type: 'drive', id: '1QImirlddXMecfKO-zWLksNkgte0MFV-3' },
+    },
+  },
+];
+
+function videoSrc(v) {
+  if (v.type === 'youtube') return `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+  return `https://drive.google.com/file/d/${v.id}/preview`;
+}
+
+function VideoModal({ video, onClose }) {
+  const closeRef = useRef(null);
+  useEffect(() => {
+    if (!video) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [video, onClose]);
+
+  if (!video) return null;
+  return (
+    <div className="video-modal" role="dialog" aria-modal="true" aria-label={`${video.title} demo video`} onClick={onClose}>
+      <div className="video-modal-frame" onClick={(e) => e.stopPropagation()}>
+        <button ref={closeRef} type="button" className="video-modal-close" onClick={onClose} aria-label="Close video">×</button>
+        <iframe
+          src={videoSrc(video)}
+          title={`${video.title} demo video`}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
+      </div>
+    </div>
+  );
+}
+
+function HackCard({ p, idx, onPlay }) {
+  const { demo, video, code, submission } = p.links;
+  return (
+    <Reveal className="ext-card hack-card" delay={idx * 0.1}>
+      <div className="ext-card-media">
+        <img className="ext-card-img" src={p.img} alt={p.title} loading="lazy" />
+        <span className="ext-status hackathon">{p.event} · {p.date}</span>
+        {video && (
+          <button type="button" className="hack-play" onClick={(e) => onPlay({ ...video, title: p.title }, e.currentTarget)} aria-label={`Play ${p.title} demo video`}>
+            <span aria-hidden="true">▶</span>
+          </button>
+        )}
+      </div>
+      <div className="ext-card-body">
+        <h3 className="ext-card-title hack-title">{p.title}</h3>
+        <p className="hack-kicker">{p.kicker}</p>
+        <p className="ext-card-desc">{p.desc}</p>
+        <div className="hack-meta">
+          <span className="hack-meta-label">Built with</span>
+          <div className="hack-stack">
+            {p.stack.map((s) => <span key={s} className="hack-chip">{s}</span>)}
+          </div>
+        </div>
+        <div className="hack-links">
+          {demo && <a className="hack-link" href={demo} target="_blank" rel="noreferrer">Live demo <span>↗</span></a>}
+          {video && (
+            <button type="button" className="hack-link" onClick={(e) => onPlay({ ...video, title: p.title }, e.currentTarget)}>
+              Watch demo <span>▶</span>
+            </button>
+          )}
+          {code && <a className="hack-link" href={code} target="_blank" rel="noreferrer">Code <span>↗</span></a>}
+          {submission && <a className="hack-link" href={submission} target="_blank" rel="noreferrer">Submission <span>↗</span></a>}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function Hackathons() {
+  const [video, setVideo] = useState(null);
+  const triggerRef = useRef(null);
+  const play = (v, trigger) => { triggerRef.current = trigger; setVideo(v); };
+  const close = React.useCallback(() => {
+    setVideo(null);
+    triggerRef.current?.focus();
+  }, []);
+
+  return (
+    <section className="ext-section hack-section" id="hackathons">
+      <Reveal className="work-label-wrap">
+        <h2 className="section-title" style={{ marginTop: '12px' }}>Hackathons</h2>
+        <p style={{ fontSize: '15px', color: 'var(--ink-3)', marginTop: '12px', maxWidth: '56ch', lineHeight: 1.6 }}>
+          Weekend builds that went from idea to a working product in a day or two.
+        </p>
+      </Reveal>
+      <div className="ext-grid">
+        {HACKATHONS.map((p, i) => <HackCard p={p} idx={i} key={p.title} onPlay={play} />)}
+      </div>
+      <VideoModal video={video} onClose={close} />
+    </section>
+  );
+}
+
 /* ---------- Supporting grid (Zone B) ---------- */
 function SupCard({ p, idx }) {
   const inner = (
@@ -635,6 +779,7 @@ export default function Home() {
         {t.showStrip && <WhatIDo />}
         <WorkTop />
         <WorkExternal />
+        <Hackathons />
         {/* <WorkBottom /> */}
         <Publications />
         <About />

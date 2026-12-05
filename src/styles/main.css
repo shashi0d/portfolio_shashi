@@ -785,6 +785,122 @@ section { padding: 64px var(--section-x); position: relative; }
 @media (max-width: 760px)  { .ext-grid { grid-template-columns: 1fr; } }
 
 /* ===========================================================
+   WORK · HACKATHONS (cards with multiple links + video modal)
+   =========================================================== */
+.hack-section { padding-top: 0; }
+.ext-section:has(+ .hack-section) { padding-bottom: 48px; }
+.ext-status.hackathon::before { background: #C2410C; }
+
+.hack-play {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 56px; height: 56px;
+  margin: -28px 0 0 -28px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+  font-size: 18px;
+  padding-left: 4px;
+  cursor: pointer;
+  z-index: 1;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  transition: transform 0.25s var(--ease), background 0.2s ease, color 0.2s ease;
+}
+.hack-play:hover, .hack-play:focus-visible { transform: scale(1.08); background: var(--accent); color: #FFFFFF; }
+
+/* Equal-size cards: every text block has a fixed line count, links pin to the bottom */
+.hack-card { height: 100%; }
+.hack-title { margin-bottom: 4px; }
+.hack-kicker { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; font-weight: 600; color: var(--accent); line-height: 1.4; margin-bottom: 10px; }
+.hack-card .ext-card-desc {
+  flex-grow: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: calc(1.6em * 2);
+}
+.hack-meta { margin-top: 14px; margin-bottom: 18px; min-height: 64px; }
+.hack-meta-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+  margin-bottom: 7px;
+}
+.hack-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+.hack-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--ink-2);
+  background: rgba(0,0,0,0.04);
+  border-radius: 4px;
+  padding: 3px 7px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.hack-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.hack-link {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+.hack-link span { font-size: 11px; }
+.hack-link:hover, .hack-link:focus-visible { color: var(--accent); gap: 8px; }
+.hack-play:focus-visible, .hack-link:focus-visible, .video-modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(9,9,11,0.82);
+  backdrop-filter: blur(6px);
+  animation: videoModalIn 0.2s ease;
+}
+.video-modal-frame { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; background: #000; border-radius: 12px; }
+.video-modal-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; display: block; }
+.video-modal-close {
+  position: absolute;
+  top: -44px; right: 0;
+  width: 36px; height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.video-modal-close:hover { background: rgba(255,255,255,0.24); }
+@keyframes videoModalIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===========================================================
    PUBLICATIONS (dark, sandwiched between projects 02 and 03)
    =========================================================== */
 .publications {
